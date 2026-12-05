@@ -1,0 +1,49 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; width: 100vw; height: 100vh;
+  overflow: hidden; background: var(--bg);
+  color: var(--text); font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  cursor: none; user-select: none; -webkit-user-select: none;
+}
+
+/* Layer order: ambient < shake(stage) < film < fx < hud */
+#ambient { position: fixed; inset: 0; z-index: 0; overflow: hidden; }
+#ambient canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#shake { position: fixed; inset: 0; z-index: 10; pointer-events: none; will-change: transform; }
+#stage {
+  position: absolute; left: 50%; top: 50%;
+  width: 1920px; height: 1080px;
+  transform-origin: 50% 50%;
+  transform: translate(-50%, -50%) scale(1);
+  overflow: hidden;
+}
+.scene-root { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.layer { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+/* Film layer */
+#film { position: fixed; inset: 0; z-index: 20; pointer-events: none; }
+#film > * { position: absolute; }
+#film .vignette { inset: 0; background: radial-gradient(ellipse at 50% 50%, transparent 52%, rgba(0,0,0,.45) 82%, rgba(0,0,0,.82) 100%); }
+#film .flicker { inset: 0; background: #000; opacity: 0; }
+#film canvas.grain { inset: 0; width: 100%; height: 100%; mix-blend-mode: overlay; opacity: .22; }
+#film .bar { left: 0; right: 0; height: 2.6vh; background: #000; }
+#film .bar.top { top: 0; } #film .bar.bottom { bottom: 0; }
+
+#fx { position: fixed; inset: 0; z-index: 30; width: 100vw; height: 100vh; pointer-events: none; }
+
+/* HUD (outside the stage, sized with vw-free fixed px) */
+#hud {
+  position: fixed; left: 28px; bottom: 5vh; z-index: 40; pointer-events: none;
+  font-family: var(--font-ui); color: #EDE6D4;
+  background: rgba(8, 8, 10, .62); border: 1px solid rgba(255,255,255,.12);
+  border-radius: 10px; padding: 14px 18px; min-width: 300px; max-width: 460px;
+  backdrop-filter: blur(8px); opacity: 0; transform: translateY(8px);
+  transition: opacity .25s, transform .25s;
+}
+#hud.on { opacity: 1; transform: none; }
+#hud .row1 { display: flex; justify-content: space-between; gap: 18px; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; opacity: .7; }
+#hud .ttl { font-family: var(--font-display); font-size: 24px; font-weight: 600; line-height: 1.15; margin: 8px 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#hud .timer { font-size: 30px; font-weight: 300; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+#hud .next { font-size: 12px; opacity: .65; margin-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#hud .next b { font-weight: 600; opacity: .8; letter-spacing: .12em; text-transform: uppercase; font-size: 10px; margin-right: 6px; }

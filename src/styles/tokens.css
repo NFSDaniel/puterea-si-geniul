@@ -1,0 +1,100 @@
+/* Design tokens. Scenes live in a 1920x1080 px stage: use plain px. */
+:root {
+  --font-display: 'Cormorant Garamond', 'Cormorant', Georgia, serif;
+  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Act I (default) */
+  --bg: #0E0907;
+  --surface: #2A1C14;
+  --text: #E9DCC0;
+  --accent: #9E1B1B;
+  --accent2: #C8913A;
+  --dramatic: #5A0E0E;
+  --sweep-light: #FFF3D6;
+
+  --ease-heavy: cubic-bezier(.7, 0, .2, 1);
+  --u: 1; /* px per design unit (stage scale), set by view.ts; only for elements OUTSIDE the stage */
+}
+
+body[data-act="1"] {
+  --bg: #0E0907; --surface: #2A1C14; --text: #E9DCC0;
+  --accent: #9E1B1B; --accent2: #C8913A; --dramatic: #5A0E0E;
+  --sweep-light: #FFF3D6;
+}
+
+body[data-act="2"] {
+  --bg: #03040C; --surface: #0B1030; --text: #E6ECFF;
+  --accent: #F2C86B; --accent2: #7FA8FF; --dramatic: #B04AFF; /* dramatic = demon violet (scene 8 only) */
+  --demon: #B04AFF;
+  --sweep-light: #FFFFFF;
+}
+
+/* ---------- Shared utility classes (1920x1080 px space) ---------- */
+.title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 92px;
+  line-height: 1.04;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin: 0;
+}
+body[data-act="2"] .title {
+  font-weight: 300; font-style: italic; text-transform: none; letter-spacing: .01em; font-size: 104px;
+}
+
+.kicker {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: .34em;
+  text-transform: uppercase;
+  color: var(--accent2);
+  margin: 0;
+}
+
+.body-text {
+  font-family: var(--font-ui);
+  font-weight: 300;
+  font-size: 34px;
+  line-height: 1.5;
+  color: var(--text);
+  margin: 0;
+}
+.body-text strong, .body-text b { font-weight: 600; }
+
+/* Big Romanian quote. Put the full text incl. „ ” in the element (taken from SCRIPT). */
+.quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 84px;
+  line-height: 1.14;
+  color: var(--text);
+  margin: 0;
+}
+.quote .hl, .hl { color: var(--accent); }
+
+.thesis {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 60px;
+  line-height: 1.18;
+  color: var(--text);
+  margin: 0;
+}
+body[data-act="2"] .thesis { font-style: italic; font-weight: 400; }
+
+.accent { color: var(--accent); }
+.accent2 { color: var(--accent2); }
+.dim { opacity: .6; }
+
+/* Per-word light sweep used by wordReveal (applied temporarily) */
+.sweeping {
+  background-image: linear-gradient(100deg, var(--sw-base) 0 40%, var(--sweep-light) 50%, var(--sw-base) 60% 100%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
